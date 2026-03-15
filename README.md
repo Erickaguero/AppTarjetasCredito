@@ -1,70 +1,51 @@
-# Getting Started with Create React App
+# Sistema de Gestión de Tarjetas de Crédito
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Bienvenido al demo interactivo del Sistema de Gestión de Clientes y Tarjetas de Crédito. Esta aplicación ha sido desarrollada como una prueba técnica y funcional para demostrar la cobertura total de los requerimientos solicitados.
 
-## Available Scripts
+## 🎯 ¿Qué hace este sistema?
 
-In the project directory, you can run:
+Este sistema es una plataforma web que simula el entorno de servicio al cliente y operaciones de una entidad financiera. Permite gestionar clientes, revisar sus tarjetas de crédito y procesar compras, garantizando al mismo tiempo la privacidad de la información sensible.
 
-### `npm start`
+El sistema está diseñado para cumplir al 100% con los requerimientos esperados:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+### 1. Seguridad y Privacidad (Control de Roles)
+El sistema incluye autenticación basada en roles para proteger la información de los clientes:
+- **Rol Servicio al Cliente**: Tiene acceso completo a la información del cliente para poder brindarle asistencia adecuada.
+- **Rol Operativo**: Puede procesar operaciones, pero los datos sensibles del cliente (Teléfono, Correo, Dirección) se **enmascaran** automáticamente (p.ej. `****-**34`) para proteger su privacidad.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 2. Gestión Operativa (Fase 1)
+- **Realizar Compras**: Permite registrar nuevas compras. Soporta transacciones en Dólares (USD) y Moneda Local. Si se usa moneda local, el sistema solicita automáticamente el tipo de cambio y hace la conversión para afectar correctamente el disponible en USD. Valida de forma inteligente que la tarjeta no esté vencida y tenga fondos suficientes.
+- **Consultar Saldos**: Ofrece un resumen inmediato de la tarjeta, mostrando el límite de crédito, el monto disponible, el acumulado de compras por moneda, la cantidad de compras y el saldo total adeudado.
+- **Historial de Transacciones**: Muestra el registro completo y detallado de todas las transacciones previas asociadas a la tarjeta consultada.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Guía Rápida: Cómo probar el sistema
 
-### `npm run build`
+Para facilitar la prueba, el sistema ya viene con **datos precargados** (clientes, tarjetas y un historial de transacciones). 
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Paso 1: Iniciar Sesión
+En la pantalla de inicio, puedes probar los dos niveles de acceso:
+- Para ver el sistema con **acceso total** (sin enmascaramiento):
+  - **Usuario:** `atencion1`
+  - **Contraseña:** `password123`
+- Para probar el **enmascaramiento de datos** (rol operativo):
+  - **Usuario:** `operador1`
+  - **Contraseña:** `password123`
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Paso 2: Explorar los Clientes
+Una vez dentro, ve a la sección de **Clientes**. Verás los perfiles de *María López*, *Carlos Rodríguez* y *Ana Sofía Vargas*. Si entraste como "operador1", notarás que sus correos, teléfonos y direcciones están ocultos por seguridad.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Paso 3: Realizar una Compra
+- Ve a la sección **Comprar**.
+- Selecciona, por ejemplo, la tarjeta **Visa de Carlos (terminada en 2222)**, que tiene $3,000 disponibles.
+- Intenta hacer una compra de $500 en USD (debería ser exitosa).
+- Intenta hacer otra compra superando el límite (el sistema lo impedirá).
+- Intenta hacer una compra en "LOCAL", el sistema te pedirá el tipo de cambio para la conversión.
 
-### `npm run eject`
+### Paso 4: Revisar Saldos e Historial
+- Ve a **Consultar Saldo** y selecciona la tarjeta de algún cliente para ver cómo las compras afectaron su monto disponible.
+- Ve a **Historial** y selecciona la tarjeta Amex de *Ana Sofía (terminada en 8431)* para ver una lista de transacciones pasadas y cómo se registran.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+*Este demo ha sido construido pensando en una navegación intuitiva, validaciones robustas y un cumplimiento estricto de las reglas de negocio definidas.*
